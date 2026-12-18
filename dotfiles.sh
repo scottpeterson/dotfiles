@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Sync the files in dotfiles.list between this repo and $HOME.
 #
-#   ./dotfiles.sh status    list which files differ, are missing, or match
-#   ./dotfiles.sh diff      show a unified diff (repo -> home) for each file
-#   ./dotfiles.sh pull      copy files from $HOME into the repo, plus the Brewfile
-#   ./dotfiles.sh install   copy files from the repo into $HOME, backing up
-#                           each file it replaces to ~/.dotfiles_backup/<timestamp>/
+#   ./dotfiles.sh status    list which files differ, are missing, or match.
+#   ./dotfiles.sh diff      show a unified diff (repo -> home) for each file.
+#   ./dotfiles.sh pull      copy files from $HOME into the repo, plus the Brewfile.
+#   ./dotfiles.sh install   copy files from the repo into $HOME.
+#                           It backs up each replaced file to ~/.dotfiles_backup/<timestamp>/
 set -euo pipefail
 
 repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

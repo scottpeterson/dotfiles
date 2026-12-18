@@ -38,8 +38,8 @@ The shell config expects oh-my-zsh with the `zsh-autosuggestions` plugin. Instal
 
 Settings that should stay off GitHub go in two untracked files on each machine:
 
-- `~/.zshrc.local`: sourced at the end of `.zshrc`. Holds private paths and per-project hooks.
-- `~/.gitconfig.local`: included at the end of `.gitconfig`. Holds `user.email`.
+- `~/.zshrc.local`: sourced at the end of `.zshrc`. It contains private paths and per-project hooks.
+- `~/.gitconfig.local`: included at the end of `.gitconfig`. It contains `user.email`.
 
 On a new machine, create `~/.gitconfig.local` with your email before you commit:
 

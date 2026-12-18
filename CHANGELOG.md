@@ -58,7 +58,7 @@ Backup: `~/.dotfiles_backup/20261024-195938/.gitconfig`
 
 ## 2026-10-24: Old-Mac leftovers moved out of /Library
 
-Moved 34 items (1.4 GB) to the holding folder `/private/var/tmp/usr-local-removed-20261024-181442`. Each keeps its original path inside it, so `/Library/Extensions/SoftRAID.kext` is now at `<holding folder>/Library/Extensions/SoftRAID.kext`.
+Moved 34 items (1.4 GB) to the removal folder `/private/var/tmp/usr-local-removed-20261024-181442`. Each keeps its original path inside it, so `/Library/Extensions/SoftRAID.kext` is now at `<removal folder>/Library/Extensions/SoftRAID.kext`.
 
 - **File-system drivers** in `/Library/Filesystems`: `box.fs`, `fusefs.fs`, `kddfuse.fs`, `osxfuse.fs`, `ufsd_NTFS.fs` (Intel, 2022).
 - **Kernel extensions** in `/Library/Extensions`: Canon `BJUSBLoad` and `CIJUSBLoad`. HP `hp_fax_io`, `hp_Inkjet3_io_enabler`, `hp_Inkjet8_io_enabler`, and `hp_io_enabler_compound`. Also `jawbone`, `NikeSportWatch`, `JMicronATA`, `SiLabsUSBDriver`, `SoftRAID`, `Tether`, `Tether64`. None were loaded. The HP OfficeJet Pro 8720 prints and faxes over AirPrint (IPP). AirPrint doesn't use these extensions.
@@ -71,7 +71,7 @@ Moved 34 items (1.4 GB) to the holding folder `/private/var/tmp/usr-local-remove
   - Office 2011 licensing helper. The current `licensingV2` helper stays.
   - `Google Drive Icon Helper` (2013, ran as root)
 - **Broken link** `/Library/LaunchDaemons/com.oracle.java.Helper-Tool.plist`, left by the Java plugin removal.
-  - *If a printer, USB device, or app stops working:* move its item back with `sudo mv "<holding folder>/Library/..." "/Library/..."`, then restart.
+  - *If a printer, USB device, or app stops working:* move its item back with `sudo mv "<removal folder>/Library/..." "/Library/..."`, then restart.
 
 ## 2026-10-24: Developer caches and old Android SDK versions removed
 
@@ -119,7 +119,7 @@ Backup: `~/.dotfiles_backup/20261024-182308/.zshrc`
 
 ## 2026-10-24: Home-folder clutter deleted
 
-No backup. None of these held settings.
+No backup. None of these had settings.
 
 - **Deleted** two `~/.claude.json.tmp.*` files, left by unfinished Claude Code saves in September. `~/.claude.json` itself is untouched. Also deleted `~/.pgAdmin4.startup.log` (2019), `~/.yarnrc` (an update-check timestamp only), the empty `~/.config/mpv`, and `~/.bash_history` (last written July 2024).
   - *You might notice:* old bash commands are gone from history. zsh history (`~/.zsh_history`) is untouched.
@@ -143,13 +143,13 @@ Backup: `~/.dotfiles_backup/20261024-182057/.gitconfig`
 
 ## 2026-10-24: Unused packages, old JDKs, and browser plugins removed
 
-Holding folder for the plugins: `/private/var/tmp/usr-local-removed-20261024-181442/Library/`
+Removal folder for the plugins: `/private/var/tmp/usr-local-removed-20261024-181442/Library/`
 
 - **Uninstalled Homebrew formulas** `libimobiledevice`, `sqlcipher` (never run), `lazygit` (run once), and `speedtest-cli` (run twice), plus the libraries only they needed. Removed from the Brewfile.
 - **Uninstalled the `hp-easy-start` cask** (one-time printer setup).
 - **Deleted Corretto 18 and Zulu 19** from `~/Library/Java/JavaVirtualMachines` (640 MB). No project targets them. IDE projects use JBR 21.
   - Kept Homebrew `openjdk` (27), `openjdk@21`, and JBR 17.
-- **Moved the Intel Java 8 browser plugin and Flash Player leftovers** to the holding folder. The items were `JavaAppletPlugin.plugin`, `PepperFlashPlayer`, `flashplayer.xpt`, both System Settings panels, and `/Library/Application Support/Oracle` and `Macromedia`. The `com.oracle.java.Java-Updater` launch agent also moved. It tried and failed to run an Intel updater at each login.
+- **Moved the Intel Java 8 browser plugin and Flash Player leftovers** to the removal folder. The items were `JavaAppletPlugin.plugin`, `PepperFlashPlayer`, `flashplayer.xpt`, both System Settings panels, and `/Library/Application Support/Oracle` and `Macromedia`. The `com.oracle.java.Java-Updater` launch agent also moved. It tried and failed to run an Intel updater at each login.
 - **Python 3.14 is now installed on request.** `brew autoremove` removed it along with `speedtest-cli`, which broke `whisper` (pipx) and `~/projects/scripts/.venv`, both built on it. It was reinstalled with `brew install python@3.14`, so autoremove keeps it.
   - *If a Python tool fails with "bad interpreter":* its virtual environment points at a Homebrew Python that is gone. Check with `head -1 $(which <tool>)`, then reinstall that Python or run `pipx reinstall <package>`.
   - *Before running `brew autoremove`:* check for venvs that use the Pythons it lists.
@@ -163,13 +163,13 @@ Holding folder for the plugins: `/private/var/tmp/usr-local-removed-20261024-181
 
 No backup, on purpose: a backup would keep the credential on disk.
 
-- **Deleted `~/.netrc`.** It held only a plain-text Heroku login from 2018 for `api.heroku.com` and `git.heroku.com`. The Heroku CLI never ran on this Mac.
+- **Deleted `~/.netrc`.** It had only a plain-text Heroku login from 2018 for `api.heroku.com` and `git.heroku.com`. The Heroku CLI never ran on this Mac.
   - *Still to do on Heroku's site:* revoke the old token at dashboard.heroku.com, under **Account settings** > **API Key** > **Regenerate API Key**.
   - *You might notice:* `git push heroku` and `heroku login` ask for credentials again, if you ever install the CLI.
 
 ## 2026-10-24: /usr/local cleared of Intel-era leftovers
 
-Holding folder (nothing deleted yet): `/private/var/tmp/usr-local-removed-20261024-181442/` (2.9 GB). Each item keeps its original path inside it, for example `.../usr/local/bin/heroku`.
+Removal folder (nothing deleted yet): `/private/var/tmp/usr-local-removed-20261024-181442/` (2.9 GB). Each item keeps its original path inside it, for example `.../usr/local/bin/heroku`.
 
 - **Moved 160 items out of `/usr/local`** (2.9 GB down to 1 MB). This Mac has no Rosetta, so none of the Intel, 32-bit Intel, or PowerPC programs could run. The moved items:
   - the 2019 .NET SDK and its `/etc/paths.d/dotnet` and `dotnet-cli-tools` entries
@@ -192,7 +192,7 @@ Holding folder (nothing deleted yet): `/private/var/tmp/usr-local-removed-202610
 
 ## 2026-10-24: Git attributes tracked
 
-- **Added `.config/git/attributes` to `dotfiles.list`.** It holds `* merge=mergiraf`, which tells git to use the mergiraf merge driver defined in `.gitconfig` for every file. No change on this Mac. On a new Mac, `./dotfiles.sh install` enables the driver.
+- **Added `.config/git/attributes` to `dotfiles.list`.** It contains `* merge=mergiraf`, which tells git to use the mergiraf merge driver defined in `.gitconfig` for every file. No change on this Mac. On a new Mac, `./dotfiles.sh install` enables the driver.
   - *If a merge behaves unexpectedly:* mergiraf resolves conflicts by syntax. To disable it for one repo, add `* merge=text` to that repo's `.git/info/attributes` (git's built-in merge). To disable it everywhere, delete the line from `~/.config/git/attributes`.
 
 ## 2026-10-24: Global git ignore fixed
@@ -221,7 +221,7 @@ Backup: `~/.dotfiles_backup/20261024-175850/` (`.zshrc`, `.aliases`, `.zshrc.bak
 
 - **SDKMAN:** removed the `sdk` lazy-load block from `.zshrc` and deleted `~/.sdkman`. No SDKs were installed through it.
   - *You might notice:* `sdk` is no longer a command.
-- **Fish:** deleted `~/.config/fish/`. Fish was not installed. The folder held only a uv hook.
+- **Fish:** deleted `~/.config/fish/`. Fish was not installed. The folder had only a uv hook.
 - **Old backup:** deleted `~/.zshrc.bak.jarvis` (June 2026).
 - **Aliases removed from `.aliases`:**
   - `dock`, `fig`: Docker is not installed.
@@ -284,9 +284,9 @@ Backup: `~/.dotfiles_backup/20261024-175049/` (`.gitconfig`, `.aliases`, `.profi
 
 Backup: `~/.dotfiles_backup/20261024-174724/` (`.zshrc`, `.gitconfig`)
 
-- **New `~/.zshrc.local`**, sourced at the end of `.zshrc`. It holds the `GOOGLE_APPLICATION_CREDENTIALS` export and the `jarvis` `.env` auto-load hook, both moved out of `.zshrc`.
+- **New `~/.zshrc.local`**, sourced at the end of `.zshrc`. It contains the `GOOGLE_APPLICATION_CREDENTIALS` export and the `jarvis` `.env` auto-load hook, both moved out of `.zshrc`.
   - *You might notice:* if either stops working, check that `~/.zshrc.local` exists and that the last line of `.zshrc` sources it.
-- **New `~/.gitconfig.local`**, included at the end of `.gitconfig`. It holds `user.email`, moved out of `.gitconfig`.
+- **New `~/.gitconfig.local`**, included at the end of `.gitconfig`. It contains `user.email`, moved out of `.gitconfig`.
   - *You might notice:* if git asks who you are or commits show the wrong email, check `~/.gitconfig.local`. On a new machine, create it with `git config --file ~/.gitconfig.local user.email "you@example.com"`.
 - The repo now ignores `*.local`, so these files stay off GitHub.
 

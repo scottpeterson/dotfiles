@@ -3,3 +3,6 @@
 
 # Claude Code per-user permission settings
 **/.claude/settings.local.json
+
+# Screenshot baselines from the design skill (2026-12-21)
+.design-baselines/
